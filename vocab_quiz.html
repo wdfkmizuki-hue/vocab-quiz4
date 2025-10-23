@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>Vocabulary Quiz</title>
+<style>
+  body { font-family: sans-serif; padding: 20px; background: #f0f4f8; }
+  .container { max-width: 600px; margin: auto; background: white; padding: 20px; border-radius: 12px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+  h1 { text-align: center; color: #333; }
+  .question { font-size: 1.2em; margin-bottom: 10px; }
+  .choice { display: block; margin: 8px 0; padding: 10px; background: #eee; cursor: pointer; border-radius: 5px; border: 1px solid #ccc; }
+  .choice:hover { background: #ddd; }
+  .correct { background: #a8e6a1; }
+  .wrong { background: #f7a8a8; }
+  #nextBtn { margin-top: 20px; padding: 10px 20px; cursor: pointer; display: none; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Vocabulary Quiz</h1>
+  <div id="quiz-container">
+    <div id="question" class="question"></div>
+    <div id="choices"></div>
+    <button id="nextBtn">次へ</button>
+  </div>
+  <div id="result" style="display:none;">
+    <h2>🎉 おつかれさま！</h2>
+    <p>全問終了です。ワークに取り組もう💪</p>
+  </div>
+</div>
+
+<script>
+const quiz = [
+  {q:'「〜したい」という意味は？', a:'want', choices:['want','help','permit','ask']},
+  {q:'「助ける」という意味は？', a:'help', choices:['help','allow','enable','ask']},
+  {q:'「警察官」を意味する英単語は？', a:'police officer', choices:['police officer','driver','teacher','soldier']},
+  {q:'「言った（tellの過去形）」は？', a:'told', choices:['told','say','asked','speak']},
+  {q:'「外に出る」という意味は？', a:'get out', choices:['get out','pick me up','allow','stand up']},
+  {q:'「質問する／頼む」という意味は？', a:'ask', choices:['permit','ask','help','want']},
+  {q:'「私を迎えに来る」は？', a:'pick me up', choices:['pick me up','bring me','call me','get me']},
+  {q:'「〜を許す」という意味は？', a:'allow', choices:['allow','help','want','get out']},
+  {q:'「可能にする」という意味は？', a:'enable', choices:['enable','permit','allow','help']},
+  {q:'「許可する」という意味は？', a:'permit', choices:['permit','want','told','ask']}
+];
+
+let current = 0;
+
+function showQuestion() {
+  const q = quiz[current];
+  document.getElementById('question').textContent = q.q;
+  const choicesDiv = document.getElementById('choices');
+  choicesDiv.innerHTML = '';
+  q.choices.forEach(choice => {
+    const btn = document.createElement('button');
+    btn.textContent = choice;
+    btn.className = 'choice';
+    btn.onclick = () => checkAnswer(choice, btn);
+    choicesDiv.appendChild(btn);
+  });
+  document.getElementById('nextBtn').style.display = 'none';
+}
+
+function checkAnswer(choice, btn) {
+  if(choice === quiz[current].a) {
+    btn.classList.add('correct');
+  } else {
+    btn.classList.add('wrong');
+  }
+  document.getElementById('nextBtn').style.display = 'inline-block';
+}
+
+document.getElementById('nextBtn').onclick = () => {
+  current++;
+  if(current < quiz.length) {
+    showQuestion();
+  } else {
+    document.getElementById('quiz-container').style.display = 'none';
+    document.getElementById('result').style.display = 'block';
+  }
+}
+
+showQuestion();
+</script>
+</body>
+</html>
